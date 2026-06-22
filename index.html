@@ -1,0 +1,38 @@
+<html>
+<head>
+    <title>IP Geolocation Finder</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+        input { padding: 10px; width: 300px; }
+        button { padding: 10px 20px; margin-top: 10px; }
+        .result { margin-top: 20px; }
+        iframe { margin-top: 20px; border: none; }
+    </style>
+</head>
+<body>
+    <h1>IP Geolocation Finder</h1>
+    <form method="POST">
+        <input type="text" name="ip_address" placeholder="Enter IP Address" required>
+        <br>
+        <button type="submit">Find Location</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            {% if result.error %}
+                <p style="color:red;">Error: {{ result.error }}</p>
+            {% else %}
+                <p><strong>IP Address:</strong> {{ result.ip }}</p>
+                <p><strong>Country:</strong> {{ result.country }}</p>
+                <p><strong>Region:</strong> {{ result.region }}</p>
+                <p><strong>City:</strong> {{ result.city }}</p>
+                <p><strong>ISP:</strong> {{ result.isp }}</p>
+                <p><strong>Latitude:</strong> {{ result.lat }}</p>
+                <p><strong>Longitude:</strong> {{ result.lon }}</p>
+                <p><a href="{{ result.maps_url }}" target="_blank">Open in Google Maps</a></p>
+                <iframe src="{{ result.maps_url }}" width="600" height="400"></iframe>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>
